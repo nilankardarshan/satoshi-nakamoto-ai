@@ -1,0 +1,77 @@
+<body>
+  <h1>Terms of Use</h1>
+  <p><h2>Effective Date:</h2> [Insert Date]</p>
+  <p>Welcome to the AI Satoshi Nakamoto chatbot (the “Service”). By accessing or using this Service, you agree to be bound by the terms and conditions set forth below. If you do not agree with any part of these Terms, you must not use the Service.</p>
+
+  <h2>1. Nature of the Service</h2>
+  <p>This is a fictional AI simulation of Satoshi Nakamoto for educational and entertainment purposes only. It does not represent the real person or identity of Satoshi Nakamoto.</p>
+
+  <h2>2. No Financial or Legal Advice</h2>
+  <p>The responses provided are for informational purposes and not intended as financial, investment, or legal advice. Consult a licensed expert before making decisions.</p>
+
+  <h2>3. User Conduct</h2>
+  <ul>
+    <li>No unlawful use or abusive behavior</li>
+    <li>No harassment, hate speech, or impersonation</li>
+    <li>No reverse-engineering or misuse of the chatbot</li>
+  </ul>
+
+  <h2>4. Disclaimer of Warranties</h2>
+  <p>The Service is provided “as is” without any warranty or guarantee of accuracy or reliability.</p>
+
+  <h2>5. Limitation of Liability</h2>
+  <p>We are not liable for any damages resulting from use or inability to use the Service.</p>
+
+  <h2>6. Data and Privacy</h2>
+  <p>We do not store or share your personal data. Your input may be processed by third-party AI providers (e.g., OpenAI) for response generation.</p>
+
+  <h2>7. Modifications</h2>
+  <p>We may update these Terms at any time. Continued use implies acceptance of any changes.</p>
+
+  <h2>8. Governing Law</h2>
+  <p>These Terms are governed by the laws of [Insert Jurisdiction].</p>
+
+  <h2>9. Contact</h2>
+  <p>📧 Email: <a href="mailto:youremail@domain.com">youremail@domain.com</a><br>
+     🌐 Website: <a href="https://yourdomain.com">yourdomain.com</a></p>
+</body>
+
+
+
+
+
+
+
+<body>
+  <h1>AI Usage Policy</h1>
+  <p><h2>Effective Date:</h2> [Insert Date]</p>
+
+  <h2>1. Fictional Simulation</h2>
+  <p>This AI is a fictional character inspired by Satoshi Nakamoto. It is not meant to replicate or impersonate a real person.</p>
+
+  <h2>2. Purpose</h2>
+  <ul>
+    <li>Educate users about blockchain and decentralization</li>
+    <li>Provide an interactive, fictional chatbot experience</li>
+    <li>Explore conversational AI as a tool</li>
+  </ul>
+
+  <h2>3. Technical Overview</h2>
+  <p>The chatbot operates using AI APIs (e.g., OpenAI) and does not retain user history unless explicitly configured to do so.</p>
+
+  <h2>4. Data Handling</h2>
+  <p>No user data is stored or sold. Inputs are processed in real-time only for generating responses.</p>
+
+  <h2>5. Ethical Use</h2>
+  <p>You agree not to use this chatbot for abusive, harmful, or misleading purposes. We reserve the right to block misuse.</p>
+
+  <h2>6. Disclaimers</h2>
+  <p>Responses may be inaccurate or hypothetical. This AI does not provide legal, financial, or factual guarantees.</p>
+
+  <h2>7. Policy Changes</h2>
+  <p>We may revise this policy periodically. Any changes will be reflected on this page with an updated date.</p>
+
+  <h2>8. Contact</h2>
+  <p>📧 Email: <a href="mailto:youremail@domain.com">youremail@domain.com</a><br>
+     🌐 Website: <a href="https://yourdomain.com">yourdomain.com</a></p>
+</body>

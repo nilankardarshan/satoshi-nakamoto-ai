@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Page Title</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/blog.css" />
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<!-- Loader -->
+<!-- Blockchain Cube Loader -->
+<div id="loader">
+  <div class="cube">
+    <div class="face front">₿</div>
+    <div class="face back">₿</div>
+    <div class="face right">₿</div>
+    <div class="face left">₿</div>
+    <div class="face top">₿</div>
+    <div class="face bottom">₿</div>
+  </div>
+</div>
+<div class="blockchain-lines">
+  <span></span><span></span><span></span>
+</div>
+
+<body>
+
+  <!-- Particle Background -->
+  <div id="tsparticles"></div>
+
+  <!-- Page Container -->
+  <div class="page-wrapper">
+
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="logo">SN</div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="chat.html">Chat</a>
+        <a href="docs.html">Documentation</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About us</a>
+      </nav>
+    </header>
+
+    <!-- Blog Section -->
+     
+    <main class="blog-section">
+  <h2>Latest Blog Posts</h2>
+
+  <!-- Search Box Only -->
+  <div class="filter-container">
+    <input type="text" id="search-input" placeholder="Search blog posts by title or tag..." />
+  </div>
+
+  <!-- Blog Posts -->
+  <div id="blog-feed" class="blog-feed"></div>
+
+  <!-- Buttons -->
+  <div class="blog-buttons">
+    <button id="load-more">Load More</button>
+    <button id="view-all">View All Posts</button>
+  </div>
+</main>
+ 
+<div class="explore-more">
+  <p class="explore-text">Want to explore more? <br> our full blog on Medium for in-depth stories and updates.</p>
+  <a href="https://medium.com/@casi.borg" target="_blank" class="explore-button">Visit Full Blog →</a>
+</div>
+
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2025 Satoshi Nakamoto AI. All rights reserved. |
+      <a href="terms.html">Terms</a> |
+      <a href="ai-policy.html">AI Policy</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Particle Engine -->
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+  <script src="js/particles-bg.js"></script>
+
+  <!-- Medium Blog Fetch Script -->
+  <script>
+  let allPosts = [];
+  let postIndex = 0;
+  const postsPerPage = 3;
+
+  async function loadMediumPosts() {
+    const rssURL = 'https://api.rss2json.com/v1/api.json?rss_url=https://medium.com/feed/@casi.borg';
+    try {
+      const res = await fetch(rssURL);
+      const data = await res.json();
+      allPosts = data.items.filter(item => item.categories.length > 0);
+      displayPosts();
+    } catch (err) {
+      console.error("Failed to load Medium posts", err);
+    }
+  }
+
+  function displayPosts(count = postsPerPage) {
+    const blogFeed = document.getElementById('blog-feed');
+    const searchQuery = document.getElementById('search-input').value.toLowerCase();
+
+    const filtered = allPosts.filter(post => {
+      const inTitle = post.title.toLowerCase().includes(searchQuery);
+      const inTags = post.categories.some(tag => tag.toLowerCase().includes(searchQuery));
+      return inTitle || inTags;
+    });
+
+    const sliced = filtered.slice(postIndex, postIndex + count);
+
+    sliced.forEach(post => {
+      const postEl = document.createElement('div');
+      postEl.className = 'blog-card';
+      postEl.innerHTML = `
+        <div class="blog-title">${post.title}</div>
+        <div class="blog-date">${new Date(post.pubDate).toLocaleDateString()}</div>
+        <div class="blog-desc">${stripHTML(post.description).slice(0, 160)}...</div>
+        <div class="blog-tags">${post.categories.map(tag => `<span>#${tag}</span>`).join(' ')}</div>
+        <a class="blog-link" href="${post.link}" target="_blank">Read More →</a>
+      `;
+      blogFeed.appendChild(postEl);
+    });
+
+    postIndex += sliced.length;
+
+    const hasMore = postIndex < filtered.length;
+    document.getElementById('load-more').style.display = hasMore ? 'inline-block' : 'none';
+    document.getElementById('view-all').style.display = hasMore ? 'inline-block' : 'none';
+  }
+
+  function resetPosts() {
+    document.getElementById('blog-feed').innerHTML = '';
+    postIndex = 0;
+    displayPosts();
+  }
+
+  function stripHTML(html) {
+    const div = document.createElement("div");
+    div.innerHTML = html;
+    return div.textContent || div.innerText || "";
+  }
+
+  document.getElementById('search-input').addEventListener('input', resetPosts);
+  document.getElementById('load-more').addEventListener('click', () => displayPosts());
+  document.getElementById('view-all').addEventListener('click', () => {
+    const remaining = allPosts.length - postIndex;
+    displayPosts(remaining);
+  });
+
+  loadMediumPosts();
+</script>
+</body>
+</html>

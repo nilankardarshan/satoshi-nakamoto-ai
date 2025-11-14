@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Page Title</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/chat.css" />
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<!-- Loader -->
+<!-- Blockchain Cube Loader -->
+<div id="loader">
+  <div class="cube">
+    <div class="face front">₿</div>
+    <div class="face back">₿</div>
+    <div class="face right">₿</div>
+    <div class="face left">₿</div>
+    <div class="face top">₿</div>
+    <div class="face bottom">₿</div>
+  </div>
+</div>
+<div class="blockchain-lines">
+  <span></span><span></span><span></span>
+</div>
+<body>
+
+  <!-- Particle Background -->
+  <div id="tsparticles"></div>
+
+  <!-- Page Container -->
+  <div class="page-wrapper">
+
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="logo">SN</div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="chat.html">Chat</a>
+        <a href="docs.html">Documentation</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About us</a>
+      </nav>
+    </header>
+
+    <!-- Page Specific Content -->
+    <main class="content-section">
+  <h1 class="chat-title">AI Satoshi Nakamoto</h1>
+
+  <!-- Chat Section -->
+  <div class="chat-container chatgpt-style">
+
+    <!-- 📩 CHATBOX where messages appear -->
+    <div id="chatbox" class="chatbox scrollable-chat"></div>
+
+    <!-- ✍️ Input Area -->
+    <div class="chat-input-area">
+      <textarea id="user-input" rows="1" placeholder="Ask me something..."></textarea>
+      <button id="send-btn" onclick="sendMessage()">Send</button>
+    </div>
+
+  </div>
+</main>
+
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2025 Satoshi Nakamoto AI. All rights reserved.|
+      <a href="terms.html">Terms</a> |
+      <a href="ai-policy.html">AI Policy</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Particle Engine -->
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+  <script src="js/particles-bg.js"></script>
+  <script src="JS/script.js"></script>
+
+</body>
+</html>

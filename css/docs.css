@@ -1,0 +1,305 @@
+/* Reset and Basics */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  font-family: 'Inter', sans-serif;
+  color: #f0f6fc;
+  overflow-x: hidden;
+  background-color: #000;
+}
+
+/* Page layout */
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* Navbar */
+.navbar {
+  position: static; /* or 'relative' also works */
+  top: auto;  
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3rem;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.103);
+  color: #fff;
+  z-index: 10;
+}
+
+/* To Make Navigation Link to center */
+.nav-links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #a78bfa;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  padding: 0.5rem 0;
+  margin: 0 1rem;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0%;
+  height: 3px;
+  background: #ffffff;
+  border-radius: 999px;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #a78bfa;
+  text-shadow: 0 0 2px #ffffff;
+}
+
+.nav-links a:hover::after {
+  opacity: 1;
+  width: 30%;
+}
+
+/* Page Content Section Placeholder */
+/* heading Font */
+@font-face {
+  font-family: 'Varem';
+  src: url('../assets/fonts/Varem.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+.main-title {
+  font-family: 'Varem', sans-serif !important;
+  font-size: 2.5rem;
+  font-weight: 100;
+  letter-spacing: 3px;
+  margin-bottom: 2rem;
+  color: #f0f6fc;
+  text-align: center;        /* ✅ Center the text */
+  /* margin-top: 4rem; */        /* Optional: Add top spacing */
+}
+
+.doc-container {
+  background: rgba(255, 255, 255, 0.05); /* light transparency */
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.content-section {
+  flex: 1; /* fill the vertical space */
+  max-width: 900px;
+  margin: 4rem auto 6rem auto;
+  padding: 0 1.5rem;
+  font-family: 'Sora', 'Segoe UI', sans-serif;
+  color: #e0e0f0;
+  text-align: left;
+  line-height: 1.75;
+  z-index: 2;
+  position: relative;
+}
+
+.content-section h2 {
+  font-family: 'Titillium Web', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-top: 2rem;
+  color: #d0bfff;
+}
+
+.content-section p {
+  font-size: 1rem;
+  margin: 1rem 0;
+  color: #c9d1d9;
+}
+
+.content-section ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin: 1rem 0;
+}
+
+.content-section ul li {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+.content-section a {
+  color: #7f5af0;
+  text-decoration: none;
+}
+
+.content-section a:hover {
+  text-decoration: underline;
+}
+
+/* Button */
+.download-btn {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 12px 24px;
+  background-color: #ffffff10;
+  border: 1px solid #ffffff40;
+  border-radius: 8px;
+  color: #fff;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  transition: 0.3s;
+}
+
+.download-btn:hover {
+  background-color: #ffffff20;
+  border-color: #ffffff60;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 0.75rem;
+  color: #ffffffb4;
+  background-color: transparent; /* ✅ No background */
+  z-index: 2;
+  margin-top: 40px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+footer a {
+  color: #d0bfff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* Particle Background */
+#tsparticles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Loader Fullscreen Container */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.8s ease;
+}
+
+/* Cube Scene */
+.cube {
+  position: relative;
+  width: 80px;           /* change */ 
+  height: 80px;          /* change */
+  transform-style: preserve-3d;
+  animation: rotateCube 4s infinite linear;
+}
+
+.face {
+  position: absolute;
+  width: 80px;        /* change */
+  height: 80px;       /* change */
+  font-size: 2.2rem;  /* change */
+  font-weight: bold;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(167, 139, 250, 0.05);
+  border: 2px solid #a78bfa40;
+  box-shadow: 0 0 12px rgba(167, 139, 250, 0.25);
+  text-shadow: 0 0 6px #a78bfa;
+  backdrop-filter: blur(4px);
+}
+
+/* Faces Position */
+.front  { transform: translateZ(40px); }
+.back   { transform: rotateY(180deg) translateZ(40px); }
+.right  { transform: rotateY(90deg) translateZ(40px); }
+.left   { transform: rotateY(-90deg) translateZ(40px); }
+.top    { transform: rotateX(90deg) translateZ(40px); }
+.bottom { transform: rotateX(-90deg) translateZ(40px); }
+
+/* Animation */
+@keyframes rotateCube {
+  from { transform: rotateX(0deg) rotateY(0deg); }
+  to   { transform: rotateX(360deg) rotateY(360deg); }
+}
+
+/* Fade Out */
+#loader.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.blockchain-lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.blockchain-lines span {
+  position: absolute;
+  width: 1px;
+  height: 100%;
+  background: rgba(167, 139, 250, 0.08);
+  animation: moveLines 3s linear infinite;
+}
+
+.blockchain-lines span:nth-child(1) { left: 25%; animation-delay: 0s; }
+.blockchain-lines span:nth-child(2) { left: 50%; animation-delay: 1s; }
+.blockchain-lines span:nth-child(3) { left: 75%; animation-delay: 2s; }
+
+@keyframes moveLines {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}

@@ -1,0 +1,15 @@
+First, Open cmd and check ollama server is running or not?
+In cmd, use this.
+
+curl http://localhost:11434
+
+if you see, "Ollama is running", then it is running properly.
+Then, Open VS Code in terminal run this command,
+
+python -m http.server 5500
+
+After that, open Browser and paste this,
+
+http://localhost:5500/
+
+Done.

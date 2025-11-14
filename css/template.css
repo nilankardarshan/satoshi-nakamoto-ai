@@ -1,0 +1,224 @@
+/* Reset and Basics */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  font-family: 'Inter', sans-serif;
+  color: #f0f6fc;
+  background-color: #000;
+  overflow-x: hidden;
+}
+
+/* Page wrapper */
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 2rem;
+  background: rgba(0, 0, 0, 0.1);
+  color: #fff;
+  position: relative;
+  z-index: 10;
+}
+
+/* To Make Navigation Link to center */
+.nav-links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #a78bfa;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  padding: 0.5rem 0;
+  margin: 0 1rem;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0%;
+  height: 3px;
+  background: #ffffff;
+  border-radius: 999px;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #a78bfa;
+  text-shadow: 0 0 2px #ffffff;
+}
+
+.nav-links a:hover::after {
+  opacity: 1;
+  width: 30%;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 0.75rem;
+  color: #ffffffb4;
+  background-color: transparent; /* ✅ No background */
+  z-index: 2;
+  margin-top: 40px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+footer a {
+  color: #d0bfff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* Particle Background */
+#tsparticles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Page Content Section Placeholder */
+.content-section {
+  padding: 4rem 10%;
+  text-align: center;
+  z-index: 2;
+  position: relative;
+}
+
+.content-section h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.content-section p {
+  font-size: 1.2rem;
+  color: #c9d1d9;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Loader Fullscreen Container */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.8s ease;
+}
+
+/* Cube Scene */
+.cube {
+  position: relative;
+  width: 80px;           /* change */ 
+  height: 80px;          /* change */
+  transform-style: preserve-3d;
+  animation: rotateCube 4s infinite linear;
+}
+
+.face {
+  position: absolute;
+  width: 80px;        /* change */
+  height: 80px;       /* change */
+  font-size: 2.2rem;  /* change */
+  font-weight: bold;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(167, 139, 250, 0.05);
+  border: 2px solid #a78bfa40;
+  box-shadow: 0 0 12px rgba(167, 139, 250, 0.25);
+  text-shadow: 0 0 6px #a78bfa;
+  backdrop-filter: blur(4px);
+}
+
+/* Faces Position */
+.front  { transform: translateZ(40px); }
+.back   { transform: rotateY(180deg) translateZ(40px); }
+.right  { transform: rotateY(90deg) translateZ(40px); }
+.left   { transform: rotateY(-90deg) translateZ(40px); }
+.top    { transform: rotateX(90deg) translateZ(40px); }
+.bottom { transform: rotateX(-90deg) translateZ(40px); }
+
+/* Animation */
+@keyframes rotateCube {
+  from { transform: rotateX(0deg) rotateY(0deg); }
+  to   { transform: rotateX(360deg) rotateY(360deg); }
+}
+
+/* Fade Out */
+#loader.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.blockchain-lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.blockchain-lines span {
+  position: absolute;
+  width: 1px;
+  height: 100%;
+  background: rgba(167, 139, 250, 0.08);
+  animation: moveLines 3s linear infinite;
+}
+
+.blockchain-lines span:nth-child(1) { left: 25%; animation-delay: 0s; }
+.blockchain-lines span:nth-child(2) { left: 50%; animation-delay: 1s; }
+.blockchain-lines span:nth-child(3) { left: 75%; animation-delay: 2s; }
+
+@keyframes moveLines {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}

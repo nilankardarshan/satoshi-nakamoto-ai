@@ -1,0 +1,458 @@
+/* Reset and Basics */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  font-family: 'Inter', sans-serif;
+  color: #f0f6fc;
+  overflow-x: hidden;
+  background-color: #000;
+}
+
+/* Page layout */
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* === NAVBAR === */
+.navbar {
+  position: static; /* or 'relative' also works */
+  top: auto;  
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3rem;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.103);
+  color: #fff;
+  z-index: 10;
+}
+
+/* To Make Navigation Link to center */
+.nav-links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #a78bfa;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  padding: 0.5rem 0;
+  margin: 0 1rem;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0%;
+  height: 3px;
+  background: #ffffff;
+  border-radius: 999px;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #a78bfa;
+  text-shadow: 0 0 2px #ffffff;
+}
+
+.nav-links a:hover::after {
+  opacity: 1;
+  width: 30%;
+}
+
+/* INTRODUCING text with Rounded Boader */
+.intro-pill {
+  display: inline-block;
+  padding: 5px 70px;
+  margin-bottom: 32px;
+  border: 2.5px solid #a78bfa;
+  color: #ffffff;
+  font-weight: 300;
+  font-size: 14px;
+  border-radius: 999px;
+  text-align: center;
+  backdrop-filter: blur(4px);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+
+  box-shadow:
+    0 0 10px #a78bfa70,
+    0 0 18px #a78bfa50,
+    inset 0 0 6px #a78bfa30;
+
+  animation: balanced-glow-pulse 2.8s ease-in-out infinite;
+}
+@keyframes balanced-glow-pulse {
+  0% {
+    box-shadow:
+      0 0 6px #a78bfa50,
+      0 0 12px #a78bfa30,
+      inset 0 0 3px #a78bfa20;
+  }
+  50% {
+    box-shadow:
+      0 0 12px #a78bfa90,
+      0 0 22px #a78bfa60,
+      inset 0 0 6px #a78bfa40;
+  }
+  100% {
+    box-shadow:
+      0 0 6px #a78bfa50,
+      0 0 12px #a78bfa30,
+      inset 0 0 3px #a78bfa20;
+  }
+}
+
+
+/* Hero Section */
+.hero {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-top: -90px;
+  align-items: center;
+  padding: 2rem 2rem;
+  min-height: calc(100vh - 80px); /* assumes navbar height + padding ≈ 80px */
+  overflow: hidden;
+  z-index: 1;
+}
+
+.hero-text {
+  flex: 1;
+  padding-right: 1rem;
+  max-width: 50%;
+  color: #fff;
+  z-index: 2;
+  margin-left: 10rem;
+}
+
+/* Satoshi Nakamoto Font */
+@font-face {
+  font-family: 'Varem';
+  src: url('../assets/fonts/Varem.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+.hero-text .main-title {
+  font-family: 'Varem', sans-serif !important;
+  font-size: 3.5rem;
+  font-weight: 500;
+  letter-spacing: 3px;
+  color: #f0f6fc;
+}
+
+.hero-text h2 {
+  font-family: 'Sora', 'Segoe UI', sans-serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #dcdcff;
+  text-align: left;
+  max-width: 600px;
+  margin-top: 0rem;
+  background: linear-gradient(90deg, #a78bfa, #7f5af0, #00e0ff);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-move 6s linear infinite;
+  filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.3));
+}
+
+@keyframes gradient-move {
+
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+
+/* Reading text body */
+.hero-text p {
+  font-size: 1.3rem;
+  margin: 1rem 0;
+  color: #c9d1d9;
+  line-height: 1.6;
+}
+
+.description {
+  font-family: 'Titillium Web', sans-serif;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 1px;
+  color: #e8e8e8;
+  max-width: 700px;
+  margin: 0 auto 30px;
+}
+
+.cta-buttons a {
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.75rem 0rem;
+  border-radius: 999px;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.cta-buttons {
+  display: flex;
+  align-items: center;
+  gap: 50px; /* Space between the link and the button */
+  margin-top: 24px; /* Optional: adjust vertical spacing */
+}
+
+/* Documentation link style */
+.doc-link {
+  color: #a78bfa;
+  font-weight: 300;
+  background: transparent;
+  border: 1px solid transparent;
+  letter-spacing: 3.5px;
+  position: relative;
+}
+
+.doc-link::after {
+  content: '';
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0%;
+  height: 3px;
+  background: #a78bfa;
+  border-radius: 999px;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.doc-link:hover {
+  color: #ffffff;
+  text-shadow: 0 0 6px #a78bfa;
+}
+
+.doc-link:hover::after {
+  opacity: 1;
+  width: 30%;
+}
+
+/* Talk to Satoshi button */
+.cta-button:hover {
+  color: #fff;
+  background: linear-gradient(90deg, #6c47ff, #9a4dff);
+}
+
+.cta-buttons .cta-button {
+  padding: 0.5rem 1rem;
+  color: #a78bfa;
+  font-size: 1rem;
+  font-weight: 300;
+  border: 2px solid #a78bfa;
+  background: transparent;
+  border-radius: 999px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* Pulse Glow Effect on Hover */
+.cta-buttons .cta-button:hover {
+  color: #fff;
+  background: linear-gradient(90deg, #6c47ff, #9a4dff);
+  box-shadow: 0 0 8px #a78bfa, 0 0 20px #9a4dff;
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+/* Keyframe for subtle pulsing glow */
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 8px #a78bfa, 0 0 20px #9a4dff;
+  }
+  50% {
+    box-shadow: 0 0 14px #a78bfa, 0 0 28px #9a4dff;
+  }
+  100% {
+    box-shadow: 0 0 8px #a78bfa, 0 0 20px #9a4dff;
+  }
+}
+
+/* Hero Video */
+.hero-video video {
+  max-width: 720px;
+  width: 100%;
+  height: auto;
+  margin-right: 4rem;
+}
+
+/* Origin Story Note */
+.origin-note {
+  margin-top: 1.5rem;
+  font-family: 'Titillium Web', sans-serif;
+  font-size: 1rem;
+  color: #c9d1d9;
+  text-align: left;
+  max-width: 500px;
+  line-height: 1.6;
+}
+
+.origin-note a {
+  color: #a78bfa;
+  text-decoration: none;
+  font-weight: 100;
+}
+
+.origin-note a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 0.75rem;
+  color: #ffffffb4;
+  background-color: transparent; /* ✅ No background */
+  z-index: 2;
+  margin-top: 40px;
+  width: 100%;
+  box-sizing: border-box;
+}
+footer a {
+  color: #d0bfff;
+  text-decoration: none;
+  font-weight: 500;
+}
+footer a:hover {
+  text-decoration: underline;
+}
+
+
+/* Particle BG */
+#tsparticles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Loader Fullscreen Container */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.8s ease;
+}
+
+/* Cube Scene */
+.cube {
+  position: relative;
+  width: 80px;           /* change */ 
+  height: 80px;          /* change */
+  transform-style: preserve-3d;
+  animation: rotateCube 4s infinite linear;
+}
+
+.face {
+  position: absolute;
+  width: 80px;        /* change */
+  height: 80px;       /* change */
+  font-size: 2.2rem;  /* change */
+  font-weight: bold;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(167, 139, 250, 0.05);
+  border: 2px solid #a78bfa40;
+  box-shadow: 0 0 12px rgba(167, 139, 250, 0.25);
+  text-shadow: 0 0 6px #a78bfa;
+  backdrop-filter: blur(4px);
+}
+
+/* Faces Position */
+.front  { transform: translateZ(40px); }
+.back   { transform: rotateY(180deg) translateZ(40px); }
+.right  { transform: rotateY(90deg) translateZ(40px); }
+.left   { transform: rotateY(-90deg) translateZ(40px); }
+.top    { transform: rotateX(90deg) translateZ(40px); }
+.bottom { transform: rotateX(-90deg) translateZ(40px); }
+
+/* Animation */
+@keyframes rotateCube {
+  from { transform: rotateX(0deg) rotateY(0deg); }
+  to   { transform: rotateX(360deg) rotateY(360deg); }
+}
+
+/* Fade Out */
+#loader.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.blockchain-lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.blockchain-lines span {
+  position: absolute;
+  width: 1px;
+  height: 100%;
+  background: rgba(167, 139, 250, 0.08);
+  animation: moveLines 3s linear infinite;
+}
+
+.blockchain-lines span:nth-child(1) { left: 25%; animation-delay: 0s; }
+.blockchain-lines span:nth-child(2) { left: 50%; animation-delay: 1s; }
+.blockchain-lines span:nth-child(3) { left: 75%; animation-delay: 2s; }
+
+@keyframes moveLines {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}

@@ -1,0 +1,444 @@
+/* Reset and Basics */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  font-family: 'Inter', sans-serif;
+  color: #f0f6fc;
+  overflow-x: hidden;
+  background-color: #000;
+}
+
+/* Page wrapper */
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* Navbar */
+.navbar {
+  position: static; /* or 'relative' also works */
+  top: auto;  
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3rem;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.103);
+  color: #fff;
+  z-index: 10;
+}
+
+/* To Make Navigation Link to center */
+.nav-links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #a78bfa;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  padding: 0.5rem 0;
+  margin: 0 1rem;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0%;
+  height: 3px;
+  background: #ffffff;
+  border-radius: 999px;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #a78bfa;
+  text-shadow: 0 0 2px #ffffff;
+}
+
+.nav-links a:hover::after {
+  opacity: 1;
+  width: 30%;
+}
+
+/* heading Latest Blog Posts */
+@font-face {
+  font-family: 'Varem';
+  src: url('../assets/fonts/Varem.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+.blog-section h2{
+  font-family: 'Varem', sans-serif !important;
+  font-size: 2rem;
+  font-weight: 100;
+  letter-spacing: 3px;
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: #f0f6fc;
+}
+
+/* Blog section */
+.blog-section {
+  padding: 4rem 10%;
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+/* Blog Grid */
+.blog-feed {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+/* Blog Card */
+.blog-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: left;
+  color: #f0f6fc;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeSlideIn 0.6s ease forwards;
+}
+
+.blog-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 40px rgba(255, 255, 255, 0.05);
+}
+
+/* Blog Content */
+.blog-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #a78bfaee;
+  margin-bottom: 0.5rem;
+}
+
+.blog-date {
+  font-size: 0.85rem;
+  color: #8b949e;
+  margin-bottom: 1rem;
+}
+
+.blog-desc {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+/* Blog Tags */
+.blog-tags {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.blog-tags span {
+  background: rgba(167, 139, 250, 0.15); /* Soft purple tint */
+  color: #a78bfa;                       /* Accent color */
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-weight: 500;
+  border: 1px solid #a78bfa40;
+  box-shadow: 0 0 6px rgba(167, 139, 250, 0.15);
+}
+
+
+/* Read More Link */
+.blog-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: #a78bfa;
+  text-decoration: none;
+  font-weight: 500;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.blog-link:hover {
+  color: #fff;
+  transform: translateX(4px);
+}
+
+/* Blog Buttons */
+.blog-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.blog-buttons button {
+  background-color: #a78bfa;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.blog-buttons button:hover {
+  background-color: #c4b5fd;
+  transform: scale(1.05);
+}
+
+/* Animation */
+@keyframes fadeSlideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.filter-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+#search-input {
+  padding: 0.6rem 1rem;
+  width: 100%;
+  max-width: 400px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  font-size: 1rem;
+  color: #fff;
+  background-color: #111;
+}
+
+#search-input::placeholder {
+  color: #777;
+}
+
+/* Want to explore more? */
+.explore-more {
+  text-align: center;
+  margin: 3rem auto 4rem;
+}
+
+.explore-text {
+  font-family: 'Titillium Web', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffffd1;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem; /* Increased from 2rem to 3rem */
+}
+
+/* Explore Button with Glowing Hover Effect */
+.explore-button {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  color: #a78bfa;
+  font-size: 1rem;
+  font-weight: 300;
+  border: 2px solid #a78bfa;
+  background: transparent;
+  border-radius: 999px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  text-decoration: none; /* ← This removes the underline */
+}
+
+.explore-button:hover {
+  color: #fff;
+  background: linear-gradient(90deg, #6c47ff, #9a4dff);
+  box-shadow: 0 0 8px #a78bfa, 0 0 20px #9a4dff;
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+/* Keyframe for pulsing glow */
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 8px #a78bfa, 0 0 20px #9a4dff;
+  }
+  50% {
+    box-shadow: 0 0 14px #a78bfa, 0 0 28px #9a4dff;
+  }
+  100% {
+    box-shadow: 0 0 8px #a78bfa, 0 0 20px #9a4dff;
+  }
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 0.75rem;
+  color: #ffffffb4;
+  background-color: transparent; /* ✅ No background */
+  z-index: 2;
+  margin-top: 40px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+footer a {
+  color: #d0bfff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+
+/* Particle Background */
+#tsparticles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Page Content Section Placeholder */
+.content-section {
+  padding: 4rem 10%;
+  text-align: center;
+  z-index: 2;
+  position: relative;
+}
+
+.content-section h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.content-section p {
+  font-size: 1.2rem;
+  color: #c9d1d9;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Loader Fullscreen Container */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.8s ease;
+}
+
+/* Cube Scene */
+.cube {
+  position: relative;
+  width: 80px;           /* change */ 
+  height: 80px;          /* change */
+  transform-style: preserve-3d;
+  animation: rotateCube 4s infinite linear;
+}
+
+.face {
+  position: absolute;
+  width: 80px;        /* change */
+  height: 80px;       /* change */
+  font-size: 2.2rem;  /* change */
+  font-weight: bold;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(167, 139, 250, 0.05);
+  border: 2px solid #a78bfa40;
+  box-shadow: 0 0 12px rgba(167, 139, 250, 0.25);
+  text-shadow: 0 0 6px #a78bfa;
+  backdrop-filter: blur(4px);
+}
+
+/* Faces Position */
+.front  { transform: translateZ(40px); }
+.back   { transform: rotateY(180deg) translateZ(40px); }
+.right  { transform: rotateY(90deg) translateZ(40px); }
+.left   { transform: rotateY(-90deg) translateZ(40px); }
+.top    { transform: rotateX(90deg) translateZ(40px); }
+.bottom { transform: rotateX(-90deg) translateZ(40px); }
+
+/* Animation */
+@keyframes rotateCube {
+  from { transform: rotateX(0deg) rotateY(0deg); }
+  to   { transform: rotateX(360deg) rotateY(360deg); }
+}
+
+/* Fade Out */
+#loader.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.blockchain-lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.blockchain-lines span {
+  position: absolute;
+  width: 1px;
+  height: 100%;
+  background: rgba(167, 139, 250, 0.08);
+  animation: moveLines 3s linear infinite;
+}
+
+.blockchain-lines span:nth-child(1) { left: 25%; animation-delay: 0s; }
+.blockchain-lines span:nth-child(2) { left: 50%; animation-delay: 1s; }
+.blockchain-lines span:nth-child(3) { left: 75%; animation-delay: 2s; }
+
+@keyframes moveLines {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
